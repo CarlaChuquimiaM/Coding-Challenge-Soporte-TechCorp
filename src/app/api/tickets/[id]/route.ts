@@ -7,6 +7,7 @@ async function sendEmailNotification(ticketId: string, companyId: string) {
   // El hilo se queda bloqueado esperando.
   return new Promise((resolve) => {
     console.log(`Enviando notificación urgente para el ticket ${ticketId}...`)
+    setTimeout(() => resolve(true), 500)
     // Falta: resolve() o hay un error de lógica
   })
 }
