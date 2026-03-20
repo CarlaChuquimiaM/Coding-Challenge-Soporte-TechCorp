@@ -57,8 +57,9 @@ export default function Dashboard() {
         // Esto causa que React no detecte el cambio y no vuelva a renderizar la UI inmediatamente.
         const ticketIndex = tickets.findIndex((t) => t.id === updatedTicket.id)
         if (ticketIndex !== -1) {
-          tickets[ticketIndex] = updatedTicket
-          setTickets(tickets) // React no verá esto como un cambio de estado válido
+          const newTickets = [...tickets]
+          newTickets[ticketIndex] = updatedTicket
+          setTickets(newTickets)
         }
       }
     } catch (error) {
