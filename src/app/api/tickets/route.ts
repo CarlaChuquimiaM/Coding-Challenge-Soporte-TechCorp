@@ -7,9 +7,12 @@ export async function GET() {
     // El usuario (simulado) pertenece a 'TechCorp', pero aquí traemos todos los tickets
     // de la base de datos sin filtrar.
     const tickets = await prisma.ticket.findMany({
-      orderBy: { createdAt: 'desc' },
-      // Falta: where: { companyId: 'TechCorp' } o usando el usuario de la sesión
+      //en produccion se deberia usar la informacion de sesion para la companyId
+      //where: { companyId: session.user.companyId},
+      where: { companyId: "TechCorp" },
+      orderBy: { createdAt: "desc" },
     })
+
 
     return NextResponse.json(tickets)
   } catch (error) {
